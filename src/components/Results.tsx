@@ -18,6 +18,7 @@ import {
 } from '../ranking/ranking';
 import type { SessionApi } from '../state/useSession';
 import { fullName } from '../types';
+import { HardChoices } from './HardChoices';
 import { Icon } from './Icon';
 import { ProgramForm } from './ProgramForm';
 import { Tag } from './Tags';
@@ -151,6 +152,8 @@ export function Results({ api, rank, onPaste }: Props) {
       )}
 
       {programs.length === 0 && <p>Your list is empty. Add a program to begin.</p>}
+
+      <HardChoices rank={rank} programs={programs} onRecheck={api.recheck} />
 
       <ol className="ranking">
         {programs.map((p, i) => {

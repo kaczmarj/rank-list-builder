@@ -156,6 +156,7 @@ export function parseSession(json: string): Session {
       check(entry.winner !== entry.loser && typeof entry.tie === 'boolean');
       check(entry.subject === null || isId(entry.subject));
       check(typeof entry.at === 'number' && Number.isFinite(entry.at));
+      check(entry.ms === undefined || isIndex(entry.ms));
       check(
         ['sort', 'check', 'reinsert', 'insert', 'recheck', 'manual'].includes(
           entry.source as string,

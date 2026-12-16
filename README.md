@@ -85,6 +85,7 @@ On a phone or tablet, swipe left or right toward the program you prefer, or tap 
 | Rethink one program | **Reset**: forgets its answers and manual moves, then places it again with new questions |
 | Rethink one pair of neighbors | **Re-check**: asks about that pair again |
 | Put a program in a specific place | Drag it, or use ↑ / ↓ |
+| See which decisions were hardest | **Your hardest choices**, above the list |
 | See the answers behind a program's position | **Why it's here** |
 | Add or drop a program | **Add program**, **Paste a list** or **Remove** |
 | Take back a change | **Undo**, or Ctrl/Cmd+Z |
@@ -94,6 +95,17 @@ On a phone or tablet, swipe left or right toward the program you prefer, or tap 
 Reset keeps the program's notes and the order of all the others.
 
 When you're happy with the list, copy it as text, download it as CSV or print it. The app doesn't submit anything to NRMP, so you still need to enter and certify your list there.
+
+#### Your hardest choices
+
+This lists the pairs you seemed to struggle with, hardest first, and says why each one is there:
+
+- You switched your pick when the pair came up again, or moved a program by hand against an earlier answer.
+- You said it was too close to call.
+- Your answer conflicts with the final order, because your answers went in a circle.
+- You took at least twice as long as your typical answer, and at least 5 seconds. This counts least. Time with the page hidden isn't counted, and anything over 3 minutes is treated as a break.
+
+Only pairs you were actually asked about can appear. Neighbors have a **Re-check** button. For answers given before the app recorded times, the time is estimated from the gap between answers and shown as "about".
 
 ## Save and back up
 
@@ -134,6 +146,7 @@ Each visitor's list stays in their own browser. A list made on another address, 
 | Path | What it contains |
 | --- | --- |
 | `src/ranking/ranking.ts` | The ranking algorithm, with no UI or browser code |
+| `src/ranking/difficulty.ts` | Finding the hardest choices |
 | `src/import.ts` | Reading program lists from CSV and text files |
 | `src/filter.ts` | Filtering the program list |
 | `src/export.ts` | Text and CSV output |

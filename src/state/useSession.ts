@@ -91,9 +91,10 @@ export function useSession() {
     startOver() {
       setSession((s) => ({ ...s, programs: activePrograms(s), rank: null }));
     },
-    choose(choice: string) {
+    /** `ms` is how long the question was on screen. */
+    choose(choice: string, ms: number) {
       const at = Date.now();
-      rank((state) => ranking.answer(state, choice, at));
+      rank((state) => ranking.answer(state, choice, at, ms));
     },
     undo: () => rank(ranking.undo),
     resetProgram: (id: string) => rank((state) => ranking.resetProgram(state, id)),

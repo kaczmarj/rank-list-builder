@@ -73,6 +73,9 @@ const STEPS: { title: string; body: ReactNode }[] = [
           <b>Re-check</b> asks about two neighbors again.
         </li>
         <li>
+          <b>Your hardest choices</b> lists the pairs you struggled with most.
+        </li>
+        <li>
           <Icon name="reset" /> <b>Reset</b> forgets one program’s answers and places it again.
         </li>
         <li>

@@ -35,6 +35,8 @@ export interface Answer {
   subject: Id | null;
   /** Epoch milliseconds. */
   at: number;
+  /** Milliseconds the question was on screen. Missing for moves by hand and older answers. */
+  ms?: number;
 }
 
 export interface Insertion {
@@ -98,7 +100,7 @@ export const MAX_PASSES = 3;
 
 // ---------------------------------------------------------------- relations
 
-const pairKey = (a: Id, b: Id) => (a < b ? `${a}|${b}` : `${b}|${a}`);
+export const pairKey = (a: Id, b: Id) => (a < b ? `${a}|${b}` : `${b}|${a}`);
 
 /** The answers that still count: everything except those from before a program's reset. */
 export function liveLog({ log, resets = {} }: Pick<RankState, 'log' | 'resets'>): Answer[] {
@@ -194,7 +196,12 @@ export function nextQuestion(state: RankState): Question | null {
 }
 
 /** Answer the current question with the preferred program's id, or 'tie'. */
-export function answer(state: RankState, choice: Id | 'tie', at: number): RankState {
+export function answer(
+  state: RankState,
+  choice: Id | 'tie',
+  at: number,
+  ms?: number,
+): RankState {
   const question = nextQuestion(state);
   if (!question) return state;
   const { a, b, source } = question;
@@ -213,6 +220,7 @@ export function answer(state: RankState, choice: Id | 'tie', at: number): RankSt
     source,
     subject: next.current?.id ?? null,
     at,
+    ...(ms !== undefined && { ms }),
   });
   next.asked++;
 

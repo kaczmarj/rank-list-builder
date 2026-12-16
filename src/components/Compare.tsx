@@ -56,23 +56,37 @@ export function Compare({ api, rank }: { api: SessionApi; rank: RankState }) {
           : '';
 
   const shownAt = useRef(0);
+  // Time spent on this question, without the time the page was hidden.
+  const timer = useRef({ spent: 0, since: 0 });
   useEffect(() => {
-    shownAt.current = performance.now();
+    const now = performance.now();
+    shownAt.current = now;
+    timer.current = { spent: 0, since: now };
+    const onVisibility = () => {
+      const t = timer.current;
+      if (document.hidden) t.spent += performance.now() - t.since;
+      else t.since = performance.now();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
   }, [rank]);
 
   // The answer being shown. Tied to `rank`, so it expires as soon as the question changes.
-  const [reveal, setReveal] = useState<{ choice: string; rank: RankState } | null>(null);
+  const [reveal, setReveal] = useState<{ choice: string; ms: number; rank: RankState } | null>(
+    null,
+  );
   const picked = reveal?.rank === rank ? reveal.choice : null;
-  const commit = useEffectEvent((choice: string) => api.choose(choice));
+  const commit = useEffectEvent((choice: string) => api.choose(choice, reveal!.ms));
   useEffect(() => {
     if (picked === null) return;
-    const timer = setTimeout(() => commit(picked), REVEAL_MS);
-    return () => clearTimeout(timer);
+    const timeout = setTimeout(() => commit(picked), REVEAL_MS);
+    return () => clearTimeout(timeout);
   }, [picked, rank]);
 
   const choose = (choice: string) => {
     if (picked === null && performance.now() - shownAt.current > GUARD_MS) {
-      setReveal({ choice, rank });
+      const { spent, since } = timer.current;
+      setReveal({ choice, ms: Math.round(spent + performance.now() - since), rank });
     }
   };
 
